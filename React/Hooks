@@ -1,0 +1,82 @@
+Index Page- 
+============
+1. useImperativeHandle()
+
+
+===================================================================================================================================================================
+
+~1. What is useImperativeHandle() in React?
+
+-> In simple words, useImperativeHandle() allows a parent component to call specific functions inside a child component.
+-> Normally, parent components control children using props.
+-> But sometimes, we want the parent to directly trigger an action inside the child. That's where useImperativeHandle() helps.
+
+# Difference Between useRef(), forwardRef() and useImperativeHandle() in React
+
+-> useRef() → Used to access an HTML element or store a value without causing re-rendering.
+-> forwardRef() → Used to pass a ref from a parent component to a child component.
+-> useImperativeHandle() → Used to control what methods or properties the parent can access through a child's ref.
+
+Code : 
+------
+
+----------------
+#Child Component
+----------------
+
+import React, {
+  useImperativeHandle,
+  useRef,
+  forwardRef
+} from "react";
+
+const Child = forwardRef((props, ref) => {
+
+  const inputRef = useRef();
+
+  useImperativeHandle(ref, () => ({
+    focusInput() {
+      inputRef.current.focus();
+    },
+
+    clearInput() {
+      inputRef.current.value = "";
+    }
+  }));
+
+  return (
+    <input ref={inputRef} placeholder="Enter name" />
+  );
+});
+
+export default Child;
+
+------------------
+#Parent Component:
+------------------
+
+import React, { useRef } from "react";
+import Child from "./Child";
+
+function Parent() {
+
+  const childRef = useRef();
+
+  return (
+    <>
+      <Child ref={childRef} />
+
+      <button onClick={() => childRef.current.focusInput()}>
+        Focus Input
+      </button>
+
+      <button onClick={() => childRef.current.clearInput()}>
+        Clear Input
+      </button>
+    </>
+  );
+}
+
+export default Parent;
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
