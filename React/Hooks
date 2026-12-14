@@ -17,7 +17,7 @@ Index Page-
 -> forwardRef() → Used to pass a ref from a parent component to a child component.
 -> useImperativeHandle() → Used to control what methods or properties the parent can access through a child's ref.
 
-Code : 
+Code : // This is an Easy Code If you Need you Can Practice.
 ------
 
 ----------------
