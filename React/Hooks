@@ -182,7 +182,7 @@ function App() {
     });
   };
 
-  console.log("rendered")
+  console.log("rendered") // Check The Rendering will be run Twice. setInput -> once & setList -> once.
 
   return (
     <div>
@@ -204,6 +204,10 @@ function App() {
 export default App;
 
 
+1. Why We Should not use useTransition() Multiple times?
+
+Ans : We Should not use useTransition() Many Times because, Without useTransition() the Compenent got re-rendered only once. So, the states : setInput & setList is updated in Single render.
+But Now, we are using useTransition, this will re-render will be performed twice.So, Because of this useTransition() will take Many re-renders().So, the Optimization Will be affected. thats Why, We should not use useTransition Many Transition().
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
