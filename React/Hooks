@@ -114,6 +114,27 @@ export default function App() {
   );
 }
 
+*You should not use useId for the key attribute because useId generates IDs based on a component's position in the UI tree, not the actual data, which breaks React's ability to track items when a list changes.
+Here is the simple breakdown of why this happens and what to do instead:
+
+1. What Happens When Your List Changes
+
+Imagine you have a list of three tasks, and you call useId() inside each task component to set its key:
+1. "Buy milk" (gets key=":r1:")
+2. "Walk dog" (gets key=":r2:")
+3. "Clean room" (gets key=":r3:")
+If you delete "Buy milk", the remaining tasks shift up in the render order:
+• "Walk dog" is now in the 1st spot, so it gets :r1:
+• "Clean room" is now in the 2nd spot, so it gets :r2:
+React thinks you didn't delete "Buy milk"—instead, it thinks you edited "Buy milk" to say "Walk dog," edited "Walk dog" to say "Clean room," and deleted the last item. 
+This causes lost state (like typed text inside inputs disappearing or moving to the wrong item) and wasted performance.
+
+
+What useId IS Actually For
+
+useId is designed strictly for accessibility attributes—linking two HTML elements together inside a single component, such as matching a <label htmlFor={id}> to an <input id={id}>.
+
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
