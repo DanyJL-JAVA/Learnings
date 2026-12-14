@@ -30,7 +30,7 @@ import React, {
   forwardRef
 } from "react";
 
-const Child = forwardRef((props, ref) => {
+const Child = forwardRef((props, ref) => { // Just as like we do " () => {} "  Istead we adding "forwardRef(() => {})" for Passing the Parent "ref" to Child.
 
   const inputRef = useRef();
 
@@ -66,7 +66,7 @@ function Parent() {
     <>
       <Child ref={childRef} />
 
-      <button onClick={() => childRef.current.focusInput()}>
+      <button onClick={() => childRef.current.focusInput()}> // Just Like We Normaly give  " () => focusInput() " -> Just adding " childRef.current ".
         Focus Input
       </button>
 
