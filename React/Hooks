@@ -1,6 +1,7 @@
 Index Page- 
 ============
 1. useImperativeHandle()
+2. useId()
 
 
 ===================================================================================================================================================================
@@ -80,3 +81,41 @@ function Parent() {
 export default Parent;
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+~ 2. What is useId()?
+
+-> useId() is a React Hook that automatically creates a unique ID string so you can connect HTML elements together.
+
+Code: 
+-----
+
+import { useId } from 'react';
+
+function NameInput() {
+  // 1. Generate a unique ID
+  const id = useId();
+
+  // 2. Connect the label and input using that ID
+  return (
+    <div>
+      <label htmlFor={id}>Enter your name: </label>
+      <input id={id} type="text" />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      {/* Both components get their own separate, unique IDs automatically */}
+      <NameInput />
+      <NameInput />
+    </div>
+  );
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
