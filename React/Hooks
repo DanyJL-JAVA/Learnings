@@ -2,6 +2,7 @@ Index Page-
 ============
 1. useImperativeHandle()
 2. useId()
+3. useTransition()
 
 
 ===================================================================================================================================================================
@@ -137,6 +138,74 @@ useId is designed strictly for accessibility attributes—linking two HTML eleme
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+3. Whats is useTransition() ?
+
+-> In Simple One Word : useTransition() tells React: "This update is not urgent. First handle important user interactions, then complete this update."
+
+-> "useTransition() is a React Hook that allows us to mark certain state updates as non-urgent. 
+This helps React prioritize important user interactions, such as typing and clicking, 
+while rendering expensive UI updates without making the application feel unresponsive."
+
+Remember these three things:
+
+-> setState() → Update the state normally.
+-> startTransition() → Update the state with lower priority.Marks state updates as non-urgent.
+-> isPending → Check whether the transition is still pending.
+
+//code:
+-------
+
+import React from "react";
+import {useTransition} from "react";
+
+// useTransition code
+
+function App() {
+  const [input, setInput] = React.useState("");
+  const [list, setList] = React.useState([]);
+  const [isLoading, startTransition] = useTransition(); // Syntax of useTransition() Hook.
+
+  // isLoading -> returns a Boolean value (True/ False) Checking whether the Operation is Still Pending or Completed.
+  // startTransition -> Low Priority
+
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setInput(value); // As usal it will be Working Normally (Behaves High Priority) it will be Run Faster. Without Waiting for setList()
+
+    const late = 20000;
+    const listItems = [];
+    for (let i = 0; i < late; i++) { // Taking the Time.
+      listItems.push(value);
+    }
+    startTransition(() => { // Set to Low Priority
+      setList(listItems);
+    });
+  };
+
+  console.log("rendered")
+
+  return (
+    <div>
+      <input value={input} onChange={handleChange} />
+
+      {isLoading ? ( // Until the State updates the UI we Can see Loading..
+        <div>Loading..</div>
+      ) : (
+        <article>
+          {list.map((item, i) => (
+            <div>{item}</div>
+          ))}
+        </article>
+      )}
+    </div>
+  );
+}
+
+export default App;
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
 
