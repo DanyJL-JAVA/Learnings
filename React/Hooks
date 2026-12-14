@@ -3,6 +3,7 @@ Index Page-
 1. useImperativeHandle()
 2. useId()
 3. useTransition()
+4. useDeferredValue()
 
 
 ===================================================================================================================================================================
@@ -18,6 +19,8 @@ Index Page-
 -> useRef() → Used to access an HTML element or store a value without causing re-rendering.
 -> forwardRef() → Used to pass a ref from a parent component to a child component.
 -> useImperativeHandle() → Used to control what methods or properties the parent can access through a child's ref.
+
+*******************************************************************************************************************************************************************
 
 Code : // This is an Easy Code If you Need you Can Practice.
 ------
@@ -81,11 +84,15 @@ function Parent() {
 
 export default Parent;
 
+*******************************************************************************************************************************************************************
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ~ 2. What is useId()?
 
 -> useId() is a React Hook that automatically creates a unique ID string so you can connect HTML elements together.
+
+*******************************************************************************************************************************************************************
 
 Code: 
 -----
@@ -115,6 +122,8 @@ export default function App() {
   );
 }
 
+*******************************************************************************************************************************************************************
+
 *You should not use useId for the key attribute because useId generates IDs based on a component's position in the UI tree, not the actual data, which breaks React's ability to track items when a list changes.
 Here is the simple breakdown of why this happens and what to do instead:
 
@@ -138,7 +147,7 @@ useId is designed strictly for accessibility attributes—linking two HTML eleme
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-3. Whats is useTransition() ?
+~3. Whats is useTransition() ?
 
 -> In Simple One Word : useTransition() tells React: "This update is not urgent. First handle important user interactions, then complete this update."
 
@@ -152,6 +161,8 @@ Remember these three things:
 -> startTransition() → Update the state with lower priority.Marks state updates as non-urgent.
 -> isPending → Check whether the transition is still pending.
 
+
+*******************************************************************************************************************************************************************
 //code:
 -------
 
@@ -203,6 +214,7 @@ function App() {
 
 export default App;
 
+*******************************************************************************************************************************************************************
 
 1. Why We Should not use useTransition() Multiple times?
 
@@ -211,5 +223,90 @@ But Now, we are using useTransition, this will re-render will be performed twice
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+~ 4. What is useDeferredValue()?
+
+In simple words: useDeferredValue() is a React Hook that allows you to delay updating a less important part of the UI so that important updates happen smoothly.
+
+Real-Life Example
+-----------------
+
+Imagine you have a search box with 10,000 products.
+
+When you type something:
+
+You type "R" → React filters 10,000 products.
+You type "Re" → React filters again.
+You type "Rea" → React filters again.
+You type "React" → React filters again.
+
+If rendering the filtered list is very expensive, your typing might become slow.
+
+✅ Solution: useDeferredValue()
+
+React prioritizes updating your search input and allows the expensive list update to happen later.
+
+Here:
+value → Original value that changes immediately.
+deferredValue → Value that React can update with lower priority.
+
+🧠 Easy Memory Trick
+useTransition() => "This state update is not urgent."
+useDeferredValue() => "This value can be updated in the UI later."
+
+🔥 One Important Thing
+
+useDeferredValue() does not wait for a fixed number of seconds.It simply allows React to give lower priority to certain UI updates.
+
+In one sentence: 👉 useDeferredValue() = Update the input immediately, but allow the heavy UI to update later.
+
+*******************************************************************************************************************************************************************
+
+Code:
+-----
+
+import React from "react";
+// useDeferredValue code
+
+function App() {
+  const [input, setInput] = React.useState("");
+
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setInput(value);
+  };
+
+  const deferredInput = React.useDeferredValue(input); // Syntax => Set the Higher Priority State in SetDefferedValue. And Apply its Variable name all the Low-Priority Operation
+
+// Makes the Below Operation to be Low-Priority.
+  const list = React.useMemo(() => {
+    const late = 10000;
+    const listItems = [];
+    for (let i = 0; i < late; i++) {
+      listItems.push(deferredInput);
+    }
+    return listItems;
+  }, [deferredInput]);
+
+  console.log(`Input - ${input} || DeferredInput ${deferredInput}`); // You Check here How it performs, Differensiating Normal Value and DeferredValues.
+
+  return (
+    <div className='max-w-7xl mx-auto mt-4'>
+      <input
+        className='bg-gray-200 text-green-500 border border-green-300 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-green-500'
+        value={input}
+        onChange={handleChange}
+      />
+
+      <article>
+        {list.map((item, i) => (
+          <div className='p-4 bg-green-400 m-2 inline-block'>{item}</div>
+        ))}
+      </article>
+    </div>
+  );
+}
+
+export default App;
+*******************************************************************************************************************************************************************
 
 
